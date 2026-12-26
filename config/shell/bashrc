@@ -24,6 +24,9 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk@17
 
 # ─── Misc ─────────────────────────────────────────────────────────────────────
 export HUGO_BASEURL="http://localhost:1313/"
+# llm (datasette) defaults to ~/Library/Application Support on macOS; keep its keys
+# and the linked extra-openai-models.yaml in the ~/.config path the dotfiles use.
+export LLM_USER_PATH="$HOME/.config/io.datasette.llm"
 
 # ─── Aliases: general ─────────────────────────────────────────────────────────
 alias c='clear'

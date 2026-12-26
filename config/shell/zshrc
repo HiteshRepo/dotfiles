@@ -2,5 +2,9 @@
 
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
+# llm (datasette) defaults to ~/Library/Application Support on macOS; keep its keys
+# and the linked extra-openai-models.yaml in the ~/.config path the dotfiles use.
+export LLM_USER_PATH="$HOME/.config/io.datasette.llm"
+
 # Machine-local: work settings and secrets (untracked)
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
