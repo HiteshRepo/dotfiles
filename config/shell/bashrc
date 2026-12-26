@@ -1,0 +1,99 @@
+# ~/.bashrc — managed by dotfiles (config/shell/bashrc). Edit here, not in ~.
+# Work settings and secrets go in ~/.bashrc.local (never committed).
+# See config/shell/bashrc.local.example for what belongs there.
+
+# ─── Toolchains ───────────────────────────────────────────────────────────────
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+command -v fnm &>/dev/null && eval "$(fnm env)"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+
+export GOPATH="$HOME/go"
+# No GOROOT: Homebrew's go finds its own root, and a pinned one breaks on every upgrade.
+# Homebrew's go goes first so the old /usr/local/go (from /etc/paths.d/go) can't shadow it.
+export PATH="/opt/homebrew/opt/go/bin:$PATH"
+export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
+export PATH="$PATH:$GOPATH/bin"
+export JAVA_HOME=/opt/homebrew/opt/openjdk@17
+
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+
+# ─── Misc ─────────────────────────────────────────────────────────────────────
+export HUGO_BASEURL="http://localhost:1313/"
+
+# ─── Aliases: general ─────────────────────────────────────────────────────────
+alias c='clear'
+alias l='ls -CF'
+alias la='ls -A'
+alias ll='ls -alF'
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+alias egrep='egrep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
+alias claude-clean='~/claude-session-cleaner.sh'
+
+# ─── Aliases: git ─────────────────────────────────────────────────────────────
+alias ga='git add'
+alias gau='git add --update'
+alias gb='git branch'
+alias gba='git branch -a'
+alias gc='git commit -v'
+alias gca='git commit -v -a'
+alias gco='git checkout'
+alias gcob='git checkout -b'
+alias gcot='git checkout -t'
+alias gcotb='git checkout --track -b'
+alias gd='git diff | mate'
+alias gl='git pull'
+alias glog='git log'
+alias glogo='git log --oneline'
+alias glogp='git log --pretty=format:"%h %s" --graph'
+alias gp='git push'
+alias gpo='git pull origin main'
+alias gst='git status'
+
+# ─── Aliases: kubernetes ──────────────────────────────────────────────────────
+alias k='kubectl'
+alias kc='kubectl create'
+alias kcfg='k config'
+alias kd='kubectl describe'
+alias kdep='kubectl get deploy'
+alias kdp='kubectl describe pod'
+alias ke='kubectl explain'
+alias kg='kubectl get'
+alias kgaa='kubectl get all --show-labels'
+alias kgpa='k get pod --all-namespaces'
+alias kns='kubectl get namespaces'
+alias kpod='kubectl get pod'
+alias krem='kubectl delete'
+alias krep='kubectl replace'
+alias ksetimg='kubectl set image deploy'
+alias ksvc='kubectl get svc'
+alias mkubectl='minikube kubectl --'
+# Homelab k3s cluster (kubeconfig from `make kubeconfig-homelab`)
+alias kh='kubectl --kubeconfig "$HOME/.kube/homelab.yaml"'
+
+# ─── Aliases: vagrant ─────────────────────────────────────────────────────────
+alias destroyAll='sudo vagrant destroy'
+alias destroyMachine1='sudo vagrant machine1 destroy'
+alias destroyProvisioner='sudo vagrant provisioner destroy'
+alias machine1VboxUp='sudo vagrant machine1 up --provider=virtualbox'
+alias provisionerVboxUp='sudo vagrant provisioner up --provider=virtualbox'
+
+# ─── Aliases: gptscript (key comes from ~/.bashrc.local) ──────────────────────
+GPT_TOOLS="$HOME/Documents/personal/codebase/gpt-script-tool/tools"
+alias gcai='gptscript --openai-api-key="$GPTSCRIPT_OPENAI_API_KEY" "$GPT_TOOLS/github/git-commit.gpt"'
+alias arai='gptscript --openai-api-key="$GPTSCRIPT_OPENAI_API_KEY" "$GPT_TOOLS/repo-analysis/repo-command-suggester.gpt"'
+alias gbai='gptscript --openai-api-key="$GPTSCRIPT_OPENAI_API_KEY" "$GPT_TOOLS/github/branch-name-suggester.gpt"'
+
+# ─── my-scripts: developer tooling utilities ──────────────────────────────────
+MY_SCRIPTS_INIT="$HOME/Documents/personal/codebase/my-scripts/shell-init.sh"
+[ -f "$MY_SCRIPTS_INIT" ] && source "$MY_SCRIPTS_INIT"
+
+# ─── Machine-local: work settings and secrets (untracked) ─────────────────────
+[ -f "$HOME/.bashrc.local" ] && source "$HOME/.bashrc.local"

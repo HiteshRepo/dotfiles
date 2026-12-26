@@ -54,28 +54,21 @@ else
 fi
 
 # ─── Shell env vars ───────────────────────────────────────────────────────────
-SHELL_PROFILE=""
-if [ -f "$HOME/.zshrc" ]; then SHELL_PROFILE="$HOME/.zshrc"
-elif [ -f "$HOME/.bashrc" ]; then SHELL_PROFILE="$HOME/.bashrc"
-fi
+# ~/.bashrc and ~/.zshrc are symlinks into this repo (setup-dotfiles.sh), so
+# machine-specific lines go to the untracked .local file instead.
+# my-scripts is sourced from config/shell/bashrc already.
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+SHELL_PROFILE="$(local_profile)"
+touch "$SHELL_PROFILE"
 
-if [ -n "$SHELL_PROFILE" ]; then
+# The system CA bundle path below exists on Linux only.
+if [[ "$OSTYPE" == "linux-gnu"* ]]; then
   if ! grep -q "REQUESTS_CA_BUNDLE" "$SHELL_PROFILE"; then
     echo 'export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt' >> "$SHELL_PROFILE"
     echo 'export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt' >> "$SHELL_PROFILE"
     echo "Python SSL env vars added to $SHELL_PROFILE"
   else
     echo "REQUESTS_CA_BUNDLE already in $SHELL_PROFILE"
-  fi
-
-  MY_SCRIPTS_INIT="$HOME/Documents/personal/codebase/my-scripts/shell-init.sh"
-  if ! grep -q "my-scripts/shell-init.sh" "$SHELL_PROFILE"; then
-    echo '' >> "$SHELL_PROFILE"
-    echo '# my-scripts: developer tooling utilities' >> "$SHELL_PROFILE"
-    echo "source $MY_SCRIPTS_INIT" >> "$SHELL_PROFILE"
-    echo "my-scripts shell-init.sh sourced in $SHELL_PROFILE"
-  else
-    echo "my-scripts shell-init.sh already in $SHELL_PROFILE"
   fi
 fi
 

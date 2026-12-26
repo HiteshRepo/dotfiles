@@ -1,0 +1,6 @@
+# ~/.zshrc — managed by dotfiles (config/shell/zshrc). Edit here, not in ~.
+
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+
+# Machine-local: work settings and secrets (untracked)
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

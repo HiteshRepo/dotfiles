@@ -1,0 +1,10 @@
+# ~/.gitconfig — managed by dotfiles (config/git/gitconfig). Edit here, not in ~.
+# Work identity/settings go in ~/.gitconfig.local (untracked), e.g. an
+# [includeIf "gitdir:~/Documents/workspace/"] block with the work email.
+[url "git@github.com:"]
+	insteadOf = https://github.com/
+[user]
+	name = hiteshrepo
+	email = pattanayak.hitesh03@gmail.com
+[include]
+	path = ~/.gitconfig.local

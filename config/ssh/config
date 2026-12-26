@@ -1,0 +1,14 @@
+# ~/.ssh/config — managed by dotfiles (config/ssh/config). Hosts only, never keys.
+# Work hosts go in ~/.ssh/config.local (untracked).
+Include ~/.ssh/config.local
+
+Host github.com
+  AddKeysToAgent yes
+  IdentityFile ~/.ssh/id_ed25519
+
+# Homelab node (Legion, k3s)
+Host legion homelab
+  HostName 192.168.29.146
+  User hitesh
+  AddKeysToAgent yes
+  IdentityFile ~/.ssh/id_ed25519

@@ -13,7 +13,12 @@ Personal machine bootstrap and configuration management system. Automates the se
 make bootstrap          # or: bash bootstrap/bootstrap.sh
 
 # Individual steps (all idempotent)
+make brew               # Install Homebrew + config/brew/Brewfile
+make link               # Symlink bashrc, zshrc, gitconfig, ssh config into ~
+make claude             # Link personal Claude Code config into ~/.claude
 make dev-tools          # Install ffmpeg, uv, llm, aider; symlink configs
+make hosts              # Homelab entries into /etc/hosts (sudo)
+make kubeconfig-homelab # Homelab kubeconfig → ~/.kube/homelab.yaml
 make homelab            # Clone k3s-homelab (Ubuntu homelab only)
 
 # AI tool setup
@@ -37,18 +42,30 @@ llm models list         # Check configured LLM models
 
 ```
 bootstrap/bootstrap.sh (main entry)
+├── setup-brew.sh                → Install Homebrew + Brewfile (macOS)
+├── setup-dotfiles.sh            → Symlink shell/git/ssh config; create untracked .local files
 ├── setup-git.sh                 → Install git, set global user.name/email
 ├── setup-github-known-hosts.sh  → Add GitHub to ~/.ssh/known_hosts
 ├── setup-ssh-key.sh             → Generate Ed25519 key, add to ssh-agent
+├── setup-claude.sh              → Link personal Claude Code config into ~/.claude
+├── setup-my-scripts.sh          → Clone my-scripts
 └── setup-dev-tools.sh           → Install ffmpeg + uv + llm + aider; symlink configs
 
+bootstrap/lib.sh                 → link_path / copy_if_missing / local_profile helpers
+setup-homelab-client.sh          → hosts | kubeconfig (laptop access to the homelab)
 setup-homelab.sh (optional, homelab Ubuntu only)
 └── Clone git@github.com:HiteshRepo/k3s-homelab.git → ~/workspace/k3s-homelab
 ```
 
+### Personal only: no work config, no secrets
+
+This is a personal repo. Never add employer config, work skills/plugins/MCP servers, or secrets. Those go in untracked files the tracked config sources: `~/.bashrc.local`, `~/.zshrc.local`, `~/.gitconfig.local`, `~/.ssh/config.local`, and plain (unlinked) folders in `~/.claude/skills/`.
+
+Because `~/.bashrc` and `~/.zshrc` are symlinks into this repo, scripts must never append to them. Use `local_profile` from `bootstrap/lib.sh` to get the right `.local` file.
+
 ### Config Management
 
-Two configs are managed as symlinks from this repo:
+LLM tool configs managed as symlinks from this repo (see README for the full list of managed files):
 
 | Source (repo) | Symlink destination | Tool |
 |---|---|---|
@@ -65,7 +82,7 @@ kubectl port-forward svc/litellm 4000:4000 -n <namespace>
 
 ### SSL Environment Variables
 
-`setup-dev-tools.sh` appends these to `~/.zshrc` / `~/.bashrc` (needed for Python HTTP clients to trust the homelab's self-signed TLS cert):
+On Linux, `setup-dev-tools.sh` appends these to `~/.bashrc.local` / `~/.zshrc.local` (needed for Python HTTP clients to trust the homelab's self-signed TLS cert; the path doesn't exist on macOS):
 
 ```bash
 export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt

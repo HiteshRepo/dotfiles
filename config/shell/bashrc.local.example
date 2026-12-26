@@ -1,0 +1,12 @@
+# ~/.bashrc.local — NOT tracked. Copy this to ~/.bashrc.local and fill in.
+# Holds secrets and work/employer settings that must never go in the dotfiles repo.
+# Sourced at the end of ~/.bashrc.
+
+# ─── Secrets ──────────────────────────────────────────────────────────────────
+# export OPENAI_API_KEY=...            # LiteLLM master key (written by `make set-ai-key`)
+# export GPTSCRIPT_OPENAI_API_KEY=...  # used by the gcai / arai / gbai aliases
+# export NODE_AUTH_TOKEN=...
+
+# ─── Work ─────────────────────────────────────────────────────────────────────
+# Cloud logins, tenant aliases, GOPRIVATE, AWS/Azure profiles, jump-host aliases,
+# internal CLI wrappers, etc.

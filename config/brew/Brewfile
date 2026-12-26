@@ -1,0 +1,97 @@
+# Personal Homebrew bundle — `make brew` installs it.
+# Work-only tools (Azure, Databricks, Pulumi, PowerShell/.NET, Atlassian, Teams,
+# internal CLIs) are deliberately left out: install those from work's own setup.
+
+tap "ngrok/ngrok"
+
+# ─── Core CLI ─────────────────────────────────────────────────────────────────
+brew "bash"
+brew "git"
+brew "git-filter-repo"
+brew "gh"
+brew "jq"
+brew "yq"
+brew "wget"
+brew "mise"
+brew "pre-commit"
+
+# ─── Go ───────────────────────────────────────────────────────────────────────
+brew "go"
+brew "gofumpt"
+brew "golangci-lint"
+brew "staticcheck"
+brew "mockery"
+brew "protobuf"
+
+# ─── Node / JS ────────────────────────────────────────────────────────────────
+brew "fnm"
+brew "node@20"
+brew "node@22"
+brew "pnpm"
+brew "yarn"
+
+# ─── Java ─────────────────────────────────────────────────────────────────────
+brew "openjdk"
+brew "openjdk@17"
+brew "maven"
+
+# ─── Kubernetes / homelab ─────────────────────────────────────────────────────
+brew "kubernetes-cli"
+brew "kustomize"
+brew "helm"
+brew "syncthing", restart_service: :changed
+
+# ─── Cloud / CI ───────────────────────────────────────────────────────────────
+brew "awscli"
+brew "act"
+brew "actionlint"
+brew "yamllint"
+brew "temporal"
+
+# ─── Media / docs / AI ────────────────────────────────────────────────────────
+brew "ffmpeg"
+brew "ffmpeg-full"
+brew "poppler"
+brew "portaudio"
+brew "pango"
+brew "py3cairo"
+brew "vhs"
+brew "hugo"
+brew "ollama"
+brew "gptscript"
+
+# ─── Apps ─────────────────────────────────────────────────────────────────────
+cask "claude-code"
+cask "docker-desktop"
+cask "iterm2"
+cask "warp"
+cask "postman"
+cask "xbar"
+cask "ngrok/ngrok/ngrok"
+
+# ─── Go tools ─────────────────────────────────────────────────────────────────
+go "golang.org/x/tools/gopls"
+go "golang.org/x/tools/cmd/goimports"
+go "golang.org/x/tools/cmd/godoc"
+go "golang.org/x/tools/cmd/stringer"
+go "github.com/daixiang0/gci"
+go "gotest.tools/gotestsum"
+go "go.uber.org/mock/mockgen"
+go "github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen"
+go "google.golang.org/protobuf/cmd/protoc-gen-go"
+go "google.golang.org/grpc/cmd/protoc-gen-go-grpc"
+go "honnef.co/go/tools/cmd/staticcheck"
+go "github.com/meain/tint"
+go "github.com/hiteshrepo/hazardous"
+
+# ─── npm globals ──────────────────────────────────────────────────────────────
+npm "@fission-ai/openspec"
+npm "@mermaid-js/mermaid-cli"
+npm "@redocly/cli"
+npm "@quobix/vacuum"
+npm "@escape.tech/mookme"
+npm "markdownlint-cli"
+npm "http-server"
+npm "netlify-cli"
+npm "typescript"
+npm "corepack"

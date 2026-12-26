@@ -1,0 +1,20 @@
+# Homelab services behind Traefik (MetalLB IP on the JIO network).
+# `make hosts` writes these into /etc/hosts between dotfiles markers.
+# Override the IP with: make hosts HOMELAB_IP=<ip>
+adguard.lab.hiteshp.in
+argocd.lab.hiteshp.in
+brain.lab.hiteshp.in
+chat.lab.hiteshp.in
+grafana.lab.hiteshp.in
+homarr.lab.hiteshp.in
+immich.lab.hiteshp.in
+kopia.lab.hiteshp.in
+litellm.lab.hiteshp.in
+north-star.lab.hiteshp.in
+panjika.lab.hiteshp.in
+search.lab.hiteshp.in
+status-api.lab.hiteshp.in
+status.lab.hiteshp.in
+study.lab.hiteshp.in
+syncthing.lab.hiteshp.in
+traefik.lab.hiteshp.in

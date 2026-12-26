@@ -1,0 +1,4 @@
+.DS_Store
+*.local
+*.pre-dotfiles*
+.hc-test.sh
