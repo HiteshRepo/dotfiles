@@ -30,6 +30,7 @@ All scripts are idempotent — safe to re-run on an existing machine.
 | Repo source | Destination | How |
 |---|---|---|
 | `config/shell/bashrc` | `~/.bashrc` | symlink |
+| `config/shell/bash_profile` | `~/.bash_profile` | symlink (loads `~/.bashrc` in login shells) |
 | `config/shell/zshrc` | `~/.zshrc` | symlink |
 | `config/git/gitconfig` | `~/.gitconfig` | symlink |
 | `config/ssh/config` | `~/.ssh/config` | symlink (hosts only, no keys) |

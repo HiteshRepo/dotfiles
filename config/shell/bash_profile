@@ -1,0 +1,9 @@
+# shellcheck shell=bash
+# ~/.bash_profile — managed by dotfiles (config/shell/bash_profile).
+# macOS terminals start bash as a login shell, which reads this file and not
+# ~/.bashrc, so load ~/.bashrc from here. Everything else lives in ~/.bashrc.
+
+# Hide macOS's "The default interactive shell is now zsh" notice.
+export BASH_SILENCE_DEPRECATION_WARNING=1
+
+[ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"

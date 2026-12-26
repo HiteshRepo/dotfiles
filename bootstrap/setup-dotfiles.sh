@@ -5,6 +5,7 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 link_path config/shell/bashrc "$HOME/.bashrc"
+link_path config/shell/bash_profile "$HOME/.bash_profile"
 link_path config/shell/zshrc "$HOME/.zshrc"
 link_path config/git/gitconfig "$HOME/.gitconfig"
 link_path bin/claude-session-cleaner.sh "$HOME/claude-session-cleaner.sh"
