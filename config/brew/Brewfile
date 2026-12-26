@@ -25,10 +25,7 @@ brew "protobuf"
 
 # ─── Node / JS ────────────────────────────────────────────────────────────────
 brew "fnm"
-brew "node@20"
 brew "node@22"
-brew "pnpm"
-brew "yarn"
 
 # ─── Java ─────────────────────────────────────────────────────────────────────
 brew "openjdk"
@@ -94,4 +91,4 @@ npm "markdownlint-cli"
 npm "http-server"
 npm "netlify-cli"
 npm "typescript"
-npm "corepack"
+npm "corepack"   # provides the pnpm and yarn commands
