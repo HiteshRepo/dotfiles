@@ -22,6 +22,9 @@ else
   curl -LsSf https://astral.sh/uv/install.sh | sh
   echo "uv installed"
 fi
+# uv and the tools it installs live in ~/.local/bin, which a fresh shell
+# doesn't have on PATH until the profile is re-read.
+export PATH="$HOME/.local/bin:$PATH"
 
 # ─── llm (CLI for language models) ────────────────────────────────────────────
 if command -v llm &>/dev/null; then
